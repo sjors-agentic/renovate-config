@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "sjors-agentic org-wide Renovate config, inherited by every repo the Mend Renovate app covers. It switches to github>srobroek/ci-workflows//renovate/default once ci-workflows v1 is tagged.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "timezone": "Asia/Dubai",
+  "schedule": ["before 6am on Monday"],
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "rangeStrategy": "update-lockfile",
+  "internalChecksFilter": "strict",
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "vulnerabilityAlerts": { "labels": ["security"], "minimumReleaseAge": null },
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on the first day of the month"], "automerge": true, "minimumReleaseAge": null },
+  "packageRules": [
+    { "description": "GitHub Actions minor, patch, digest and pin updates in one PR.", "matchManagers": ["github-actions"], "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"], "groupName": "github actions" },
+    { "description": "Automerge digest and pin updates.", "matchUpdateTypes": ["digest", "pin", "pinDigest"], "automerge": true },
+    { "description": "Majors wait for dashboard approval.", "matchUpdateTypes": ["major"], "labels": ["major"], "dependencyDashboardApproval": true }
+  ]
+}
