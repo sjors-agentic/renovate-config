@@ -16,6 +16,7 @@
   "packageRules": [
     { "description": "GitHub Actions minor, patch, digest and pin updates in one PR.", "matchManagers": ["github-actions"], "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"], "groupName": "github actions" },
     { "description": "Automerge digest and pin updates.", "matchUpdateTypes": ["digest", "pin", "pinDigest"], "automerge": true },
-    { "description": "Majors wait for dashboard approval.", "matchUpdateTypes": ["major"], "labels": ["major"], "dependencyDashboardApproval": true }
+    { "description": "Majors wait for dashboard approval.", "matchUpdateTypes": ["major"], "labels": ["major"], "dependencyDashboardApproval": true },
+    { "description": "Keep srobroek/ci-workflows pins in their own group. The shared preset names the group, but the github-actions rule above would override it.", "matchPackageNames": ["srobroek/ci-workflows"], "groupName": "ci-workflows" }
   ]
 }
