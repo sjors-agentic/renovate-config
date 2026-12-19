@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "sjors-agentic org-wide Renovate config, inherited by every repo the Mend Renovate app covers. It switches to github>srobroek/ci-workflows//renovate/default once ci-workflows v1 is tagged.",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "description": "sjors-agentic org-wide Renovate config, inherited by every repo the Mend Renovate app covers. It extends github>srobroek/ci-workflows//renovate/default, and the settings below are the org's own.",
+  "extends": ["github>srobroek/ci-workflows//renovate/default"],
   "timezone": "Asia/Dubai",
   "schedule": ["before 6am on Monday"],
   "minimumReleaseAge": "3 days",
