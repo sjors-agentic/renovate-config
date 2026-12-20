@@ -1,5 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "sjors-agentic org-wide Renovate config, inherited by every repo the Mend Renovate app covers. It is only the shared ci-workflows preset; a repository keeps its own overrides in its own config.",
-  "extends": ["github>srobroek/ci-workflows//renovate/default"]
+  "extends": ["github>sjors-agentic/ci-workflows//renovate/default"]
 }

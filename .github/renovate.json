@@ -1,5 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Onboarding config for the Mend Renovate app. This repository holds the sjors-agentic org-wide config (org-inherited-config.json). The repository has no dependencies of its own yet.",
-  "extends": ["github>srobroek/ci-workflows//renovate/default"]
+  "extends": ["github>sjors-agentic/ci-workflows//renovate/default"]
 }
