@@ -1,22 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "sjors-agentic org-wide Renovate config, inherited by every repo the Mend Renovate app covers. It extends github>srobroek/ci-workflows//renovate/default, and the settings below are the org's own.",
-  "extends": ["github>srobroek/ci-workflows//renovate/default"],
-  "timezone": "Asia/Dubai",
-  "schedule": ["before 6am on Monday"],
-  "minimumReleaseAge": "3 days",
-  "prConcurrentLimit": 5,
-  "prHourlyLimit": 2,
-  "rangeStrategy": "update-lockfile",
-  "internalChecksFilter": "strict",
-  "automergeType": "pr",
-  "platformAutomerge": false,
-  "vulnerabilityAlerts": { "labels": ["security"], "minimumReleaseAge": null },
-  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on the first day of the month"], "automerge": true, "minimumReleaseAge": null },
-  "packageRules": [
-    { "description": "GitHub Actions minor, patch, digest and pin updates in one PR.", "matchManagers": ["github-actions"], "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"], "groupName": "github actions" },
-    { "description": "Automerge digest and pin updates.", "matchUpdateTypes": ["digest", "pin", "pinDigest"], "automerge": true },
-    { "description": "Majors wait for dashboard approval.", "matchUpdateTypes": ["major"], "labels": ["major"], "dependencyDashboardApproval": true },
-    { "description": "Keep srobroek/ci-workflows pins in their own group. The shared preset names the group, but the github-actions rule above would override it.", "matchPackageNames": ["srobroek/ci-workflows"], "groupName": "ci-workflows" }
-  ]
+  "description": "sjors-agentic org-wide Renovate config, inherited by every repo the Mend Renovate app covers. It is only the shared ci-workflows preset; a repository keeps its own overrides in its own config.",
+  "extends": ["github>srobroek/ci-workflows//renovate/default"]
 }
