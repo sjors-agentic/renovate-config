@@ -1,0 +1,21 @@
+---
+# prek hooks (https://prek.j178.dev). Hooks take a file list; the Renovate
+# validation is project-wide and lives in `just check`.
+repos:
+  - repo: builtin
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  - repo: https://github.com/Mateusz-Grzelinski/actionlint-py
+    rev: v1.7.12.25
+    hooks:
+      - id: actionlint
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor
+        args: [--offline]

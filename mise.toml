@@ -1,0 +1,7 @@
+# Tools for local work and CI. CI's jdx/mise-action installs from here, so a
+# laptop and a runner use the same versions. Renovate bumps the pins.
+[tools]
+just = "1.59.0"
+prek = "0.6.1"
+# node and npm run the pinned renovate-config-validator (see the justfile).
+node = "24.24.0"
