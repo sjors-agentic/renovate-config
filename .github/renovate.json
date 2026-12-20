@@ -1,5 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Onboarding config for the Mend Renovate app. This repository holds the sjors-agentic org-wide config (org-inherited-config.json), which the app already inherits; the file extends it explicitly, as gh-runner-pool-image does. The repository has no dependencies of its own yet.",
-  "extends": ["local>sjors-agentic/renovate-config:org-inherited-config"]
+  "description": "Onboarding config for the Mend Renovate app. This repository holds the sjors-agentic org-wide config (org-inherited-config.json). The repository has no dependencies of its own yet.",
+  "extends": ["github>srobroek/ci-workflows//renovate/default"]
 }
