@@ -17,7 +17,8 @@ lint:
 
 renovate_version := "45.43.2"
 
-# Project-wide check: validate the Renovate preset files with a pinned
+# Project-wide check: validate the Renovate preset files as inherited config
+# (--no-global, so global-only settings fail) with a pinned
 # renovate-config-validator, run through npx on the node that mise.toml pins.
 check:
-    npx --yes --package renovate@{{ renovate_version }} renovate-config-validator --strict org-inherited-config.json
+    npx --yes --package renovate@{{ renovate_version }} renovate-config-validator --strict --no-global org-inherited-config.json
