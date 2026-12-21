@@ -2,10 +2,10 @@
 ---
 # Thin caller of sjors-agentic/ci-workflows. The repository holds Renovate presets
 # only (JSON), so CI is lint and validation: prek on the changed files, then
-# `just check` (renovate-config-validator on the preset files), plus a secrets
-# scan of the pull request's commits. There are no test lanes and no heavy
-# tier. The `plan` job lists the lanes below for ci-gate; the required status
-# check is "ci-gate / verdict".
+# `task check` (renovate-config-validator on the preset files), plus a secrets
+# scan of the pull request's commits. There are no test lanes, no heavy tier and
+# no planner: both lanes run on every ready pull request, and ci-gate (plan-adapter
+# none) requires both to succeed. The required status check is "ci-gate / verdict".
 name: ci
 
 on:
@@ -22,48 +22,30 @@ concurrency:
 
 jobs:
 
-  # The lane plan (plan.yml). Both lanes are hosted: nothing here needs the
-  # runner pool. There is no merge queue ruleset, so merge-queue is false.
-  # release-pr-lanes is empty because this repository has no release flow.
-  plan:
+  # prek on the changed files, then `task check` (project-wide checks).
+  lint:
     if: ${{ github.event.pull_request.draft != true }}
     permissions:
       contents: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/plan.yml@08e1912ec9695e8fc139aa4d7b4d8cf42a7259d4 # v1.5.1
+    uses: sjors-agentic/ci-workflows/.github/workflows/lint.yml@0308ae804508bd405d77868001da64adb1812953 # v3.0.0
     with:
-      lanes: '{"lanes":{"lint":{"class":"hosted"},"secrets":{"class":"hosted"}},"force":{}}'
-      contracts: none
-      merge-queue: "false"
-      release-pr-lanes: '[]'
-
-  # prek on the changed files, then `just check` (project-wide checks).
-  lint:
-    needs: plan
-    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.plan.result == 'success' && fromJSON(needs.plan.outputs.lanes).lint }}
-    permissions:
-      contents: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/lint.yml@08e1912ec9695e8fc139aa4d7b4d8cf42a7259d4 # v1.5.1
-    with:
-      recipe: check
+      task: check
       cache: true
 
   secrets:
-    needs: plan
-    if: ${{ !cancelled() && github.event.pull_request.draft != true && needs.plan.result == 'success' && fromJSON(needs.plan.outputs.lanes).secrets }}
+    if: ${{ github.event.pull_request.draft != true }}
     permissions:
       contents: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/secrets-scan.yml@08e1912ec9695e8fc139aa4d7b4d8cf42a7259d4 # v1.5.1
+    uses: sjors-agentic/ci-workflows/.github/workflows/secrets-scan.yml@0308ae804508bd405d77868001da64adb1812953 # v3.0.0
     with:
       sarif: false
 
-  # The only required check. It fails on a draft, and unless every job above
-  # succeeded or was skipped by the plan.
+  # The only required check. It fails on a draft, and unless both jobs above succeeded.
   ci-gate:
     if: ${{ always() }}
-    needs: [plan, lint, secrets]
+    needs: [lint, secrets]
     permissions: {}
-    uses: sjors-agentic/ci-workflows/.github/workflows/ci-gate.yml@08e1912ec9695e8fc139aa4d7b4d8cf42a7259d4 # v1.5.1
+    uses: sjors-agentic/ci-workflows/.github/workflows/ci-gate.yml@0308ae804508bd405d77868001da64adb1812953 # v3.0.0
     with:
       needs: ${{ toJSON(needs) }}
-      plan: ${{ needs.plan.outputs.lanes }}
-      planner: plan
+      plan-adapter: none

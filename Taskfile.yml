@@ -1,0 +1,28 @@
+# Entry points for people and CI. The shared lint.yml runs `task check`.
+# https://taskfile.dev
+version: '3'
+
+vars:
+  RENOVATE_VERSION: 45.43.2
+
+tasks:
+  default:
+    silent: true
+    cmds:
+      - task --list
+
+  setup:
+    desc: Install the pinned tools and the git hooks.
+    cmds:
+      - mise install
+      - prek install
+
+  lint:
+    desc: Every hook on every file.
+    cmds:
+      - prek run --all-files --show-diff-on-failure
+
+  check:
+    desc: Validate the Renovate preset files as inherited config (--no-global, so global-only settings fail) with a pinned renovate-config-validator, run through npx on the node that mise.toml pins.
+    cmds:
+      - npx --yes --package renovate@{{.RENOVATE_VERSION}} renovate-config-validator --strict --no-global org-inherited-config.json
