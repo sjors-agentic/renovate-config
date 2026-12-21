@@ -1,6 +1,7 @@
 # Managed CI: do not edit job logic here. Change parameters, or the shared workflows in sjors-agentic/ci-workflows.
 ---
-# Nightly and on demand: the whole-history secret scan and CodeQL for the
+# Nightly and on demand: all-file lint (it also saves the prek and mise caches
+# that pull requests restore), the whole-history secret scan and CodeQL for the
 # workflow files (the repository is public, so code scanning is available).
 # CodeQL runs here because the shared codeql.yml refuses other events. The
 # secrets SARIF goes to code scanning. There is no supply-chain or security
@@ -19,10 +20,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  lint:
+    permissions:
+      contents: read
+    uses: sjors-agentic/ci-workflows/.github/workflows/lint.yml@0308ae804508bd405d77868001da64adb1812953 # v3.0.0
+    with:
+      task: check
+      cache: true
+
   secrets:
     permissions:
       contents: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/secrets-scan.yml@08e1912ec9695e8fc139aa4d7b4d8cf42a7259d4 # v1.5.1
+    uses: sjors-agentic/ci-workflows/.github/workflows/secrets-scan.yml@0308ae804508bd405d77868001da64adb1812953 # v3.0.0
     with:
       sarif: true
 
@@ -31,7 +40,7 @@ jobs:
       contents: read
       security-events: write
       actions: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/codeql.yml@08e1912ec9695e8fc139aa4d7b4d8cf42a7259d4 # v1.5.1
+    uses: sjors-agentic/ci-workflows/.github/workflows/codeql.yml@0308ae804508bd405d77868001da64adb1812953 # v3.0.0
     with:
       languages: '["actions"]'
       cache: true
@@ -43,7 +52,7 @@ jobs:
       contents: read
       security-events: write
       actions: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/sarif-upload.yml@08e1912ec9695e8fc139aa4d7b4d8cf42a7259d4 # v1.5.1
+    uses: sjors-agentic/ci-workflows/.github/workflows/sarif-upload.yml@0308ae804508bd405d77868001da64adb1812953 # v3.0.0
     with:
       artifact-name: sarif-secrets-scan
       category-prefix: secrets-scan

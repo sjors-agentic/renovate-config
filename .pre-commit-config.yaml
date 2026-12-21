@@ -1,6 +1,6 @@
 ---
 # prek hooks (https://prek.j178.dev). Hooks take a file list; the Renovate
-# validation is project-wide and lives in `just check`.
+# validation is project-wide and lives in `task check`.
 repos:
   - repo: builtin
     hooks:
