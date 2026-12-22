@@ -30,16 +30,17 @@ jobs:
     if: ${{ github.event.pull_request.draft != true }}
     permissions:
       contents: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/lint.yml@9f86604649a5cad272cb04a3dac973af9d42e1a5 # v3.1.0
+    uses: sjors-agentic/ci-workflows/.github/workflows/lint.yml@e8f08c94d8e81f04adef68b00203fc6ef20312a6 # v3.5.0
     with:
       task: check
+      task-required: true
       cache: true
 
   secrets:
     if: ${{ github.event.pull_request.draft != true }}
     permissions:
       contents: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/secrets-scan.yml@9f86604649a5cad272cb04a3dac973af9d42e1a5 # v3.1.0
+    uses: sjors-agentic/ci-workflows/.github/workflows/secrets-scan.yml@e8f08c94d8e81f04adef68b00203fc6ef20312a6 # v3.5.0
     with:
       sarif: false
 
@@ -48,7 +49,7 @@ jobs:
     if: ${{ always() }}
     needs: [lint, secrets]
     permissions: {}
-    uses: sjors-agentic/ci-workflows/.github/workflows/ci-gate.yml@9f86604649a5cad272cb04a3dac973af9d42e1a5 # v3.1.0
+    uses: sjors-agentic/ci-workflows/.github/workflows/ci-gate.yml@e8f08c94d8e81f04adef68b00203fc6ef20312a6 # v3.5.0
     with:
       needs: ${{ toJSON(needs) }}
       plan-adapter: none
