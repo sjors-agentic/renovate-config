@@ -11,6 +11,9 @@ name: ci
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  # The merge queue runs both lanes and ci-gate / verdict on the queue commit.
+  merge_group:
+    types: [checks_requested]
   workflow_dispatch:
 
 permissions: {}
