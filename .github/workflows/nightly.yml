@@ -23,7 +23,7 @@ jobs:
   lint:
     permissions:
       contents: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/lint.yml@e8f08c94d8e81f04adef68b00203fc6ef20312a6 # v3.5.0
+    uses: sjors-agentic/ci-workflows/.github/workflows/lint.yml@544f376abd2b5c105f52408287f6cd5b649e809c # v3.7.0
     with:
       task: check
       task-required: true
@@ -32,7 +32,7 @@ jobs:
   secrets:
     permissions:
       contents: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/secrets-scan.yml@e8f08c94d8e81f04adef68b00203fc6ef20312a6 # v3.5.0
+    uses: sjors-agentic/ci-workflows/.github/workflows/secrets-scan.yml@544f376abd2b5c105f52408287f6cd5b649e809c # v3.7.0
     with:
       sarif: true
 
@@ -41,7 +41,7 @@ jobs:
       contents: read
       security-events: write
       actions: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/codeql.yml@e8f08c94d8e81f04adef68b00203fc6ef20312a6 # v3.5.0
+    uses: sjors-agentic/ci-workflows/.github/workflows/codeql.yml@544f376abd2b5c105f52408287f6cd5b649e809c # v3.7.0
     with:
       languages: '["actions"]'
       cache: true
@@ -53,7 +53,7 @@ jobs:
       contents: read
       security-events: write
       actions: read
-    uses: sjors-agentic/ci-workflows/.github/workflows/sarif-upload.yml@e8f08c94d8e81f04adef68b00203fc6ef20312a6 # v3.5.0
+    uses: sjors-agentic/ci-workflows/.github/workflows/sarif-upload.yml@544f376abd2b5c105f52408287f6cd5b649e809c # v3.7.0
     with:
       artifact-name: sarif-secrets-scan
       category-prefix: secrets-scan
