@@ -1,9 +1,22 @@
-# Entry points for people and CI. The shared lint.yml runs `task check`.
+# Entry points for people and CI. The shared lint.yml runs `task check` and, with
+# task-required: true, fails when that task cannot be listed.
+# setup, lint, lint-changed and test-heavy come from
+# sjors-agentic/ci-workflows at an exact release tag, which Renovate bumps
+# (ci-workflows docs/taskfiles.md).
 # https://taskfile.dev
-version: '3'
+version: '3.55'
 
 vars:
   RENOVATE_VERSION: 45.43.2
+
+includes:
+  ci:
+    taskfile: https://github.com/sjors-agentic/ci-workflows.git//taskfiles/ci.yml?ref=v3.5.0
+    flatten: true
+    # The repository's own check runs the Renovate validator. The repository has no
+    # language tasks, so the shared check, test and ci (which fail without LANGS) are
+    # excluded and ci is defined below.
+    excludes: [check, test, ci]
 
 tasks:
   default:
@@ -11,18 +24,13 @@ tasks:
     cmds:
       - task --list
 
-  setup:
-    desc: Install the pinned tools and the git hooks.
-    cmds:
-      - mise install
-      - prek install
-
-  lint:
-    desc: Every hook on every file.
-    cmds:
-      - prek run --all-files --show-diff-on-failure
-
   check:
     desc: Validate the Renovate preset files as inherited config (--no-global, so global-only settings fail) with a pinned renovate-config-validator, run through npx on the node that mise.toml pins.
     cmds:
       - npx --yes --package renovate@{{.RENOVATE_VERSION}} renovate-config-validator --strict --no-global org-inherited-config.json
+
+  ci:
+    desc: What CI runs, in order - hooks, then the preset validation. The repository has no tests.
+    cmds:
+      - task: lint
+      - task: check
